@@ -1,0 +1,4 @@
+srNo,firstName,lastName,role
+1,Manav,Kapadia,Student
+2,Ansh,Rathod,Intern
+3,Dharmik,Prajapati,Faculty
