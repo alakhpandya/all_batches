@@ -30,25 +30,6 @@ MCP Server will respond with list of all tools
                  User
 """
 
-from openai import OpenAI
-from dotenv import load_dotenv
-import os
-
-# ---------------------- Agent Creation ----------------------
-load_dotenv()
-agent = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY")
-)
-
-
-from mcp import StdioServerParameters
-server_params = StdioServerParameters(
-        command= "python",
-        args= ["server.py"]
-    )
-
-
 def convert_mcp_tools(mcp_tools):
     openai_tools = []
 
@@ -67,13 +48,16 @@ def convert_mcp_tools(mcp_tools):
                 "parameters" : tool.inputSchema
 
             }
-
         })
     
     return openai_tools
 
-
 async def main():
+    from mcp import StdioServerParameters
+    server_params = StdioServerParameters(
+            command= "python",
+            args= ["server.py"]
+        )
 
     from mcp import stdio_client
 
@@ -111,23 +95,35 @@ async def main():
 
             # prompt = "Hi, I am Alakh Pandya! Greet me please..."
             # prompt = "I had 100 rupees in my wallet and my father gave me 250 rupees and my uncle gave me 300 rupees. How much will I now have?"
-            prompt = "I had 100 rupees in my wallet and my sister took away 70 rupees. How much I will left with?"
-            # prompt = input("[You] : ")
+            # prompt = "I had 100 rupees in my wallet and my sister took away 70 rupees. How much I will left with?"
+            # print("[You] :", prompt)
+            prompt = input("[You] : ")
 
             messages = [
                 {
                     "role" : "system",
-                    "content" : "You are an AI assistant. Strictly use tools whenever available."
+                    "content" : "You are an AI assistant that does not use its built-in knowledge when a tool is available to answer the user's query. Hence, strictly use tools whenever a suitable tool is available."
                 },
                 {
                     "role" : "user",
                     "content" : prompt
                 }
             ]
+            
+            from openai import OpenAI
+            from dotenv import load_dotenv
+            import os
+            
+            # ---------------------- Agent Creation ----------------------
+            load_dotenv()
+            agent = OpenAI(
+                base_url="https://openrouter.ai/api/v1",
+                api_key=os.getenv("OPENROUTER_API_KEY")
+            )
 
             # ----------------- LLM Call -----------------
-
             response = agent.chat.completions.create(
+                
                 model= "openrouter/free",
 
                 messages= messages,
@@ -135,11 +131,17 @@ async def main():
                 tools= openai_tools,
 
                 tool_choice= "auto"
+            
             )
 
             # print("\nResponse:\n", response.choices[0].message)
 
             msg = response.choices[0].message
+            # print("msg:\n", msg)
+            # ------------ Updating Conversation Memory ------------
+            messages.append(
+                msg
+            )
 
             if msg.content:
                 print("[AI]: I am not calling any tool but using my built-in knowledge...")
@@ -148,11 +150,7 @@ async def main():
             
             else:
                 print("[AI]: I think I will need to call a tool to answer this question...")
-                # ------------ Updating Conversation Memory ------------
-                messages.append(
-                    msg
-                )
-
+                
                 tool_call = msg.tool_calls[0]
 
                 # print("msg.tool_calls:\n", tool_call)
@@ -181,11 +179,10 @@ async def main():
 
                     "tool_call_id" : tool_call.id,
 
-                    # "content" : str(tool_result)
-                    "content" : tool_result.content[0].text.strip()
+                    "content" : str(tool_result)
                 })
 
-                # print("Tool Output:\n", tool_result.content[0].text)
+                print("Tool Output:\n", tool_result.content[0].text)
 
                 # ------------ Final LLM Call ------------
 
@@ -209,5 +206,5 @@ async def main():
 
 
 import asyncio
-
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
