@@ -141,7 +141,26 @@ def get_file_info(filename: str) -> dict:
 
 # print(get_file_info("python_notes.txt"))
 # print(get_file_info("legal\\privacy_policy.txt")["size_bytes"])
-from pprint import pprint
-pprint(get_file_info("python_notes.txt"))
+# from pprint import pprint
+# pprint(get_file_info("python_notes.txt"))
 
 # -------------- Resource-1:  --------------
+@mcp.resource(
+    "workspace://files/{filename}"
+)
+def get_file_resource(filename: str) -> str:
+    """
+    Reads a file from the workspace as an MCP resource.
+    """
+    file_path = get_safe_path(filename)
+
+    if not file_path.exists():
+        return "File not found."
+
+    if not file_path.is_file():
+        return "Path is not a file."
+
+    return file_path.read_text(encoding="utf-8")
+
+if __name__ == "__main__":
+    mcp.run()

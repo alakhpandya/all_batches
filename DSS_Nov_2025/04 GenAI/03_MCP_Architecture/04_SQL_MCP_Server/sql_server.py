@@ -51,7 +51,7 @@ def list_tables() -> list:
     ]
     """
     result = []
-    for tup in rows:
+    for  tup in rows:
         # print(tup)
         if tup[0] == "table":
             result.append(tup[2])
