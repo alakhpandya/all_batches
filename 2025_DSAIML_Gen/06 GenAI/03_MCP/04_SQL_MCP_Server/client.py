@@ -99,8 +99,8 @@ async def main():
                     assistant = response.choices[0].message
                     # print("[AI] :", assistant)
 
-                    if assistant.reasoning:
-                        print(f"\nThinking:\n{assistant.reasoning}")
+                    # if assistant.reasoning:
+                    #     print(f"\nThinking:\n{assistant.reasoning}")
 
                     
                     if not assistant.tool_calls:
@@ -142,13 +142,15 @@ async def main():
 
                         )
 
+                        # print(f"Tool output:\n{result}")
+
                         messages.append({
                         
                             "role" : "tool",
 
                             "tool_call_id" : tool_call.id,
                             
-                            "content" : result
+                            "content" : str(result)
                         
                         })
                         # print("[AI] :", result)

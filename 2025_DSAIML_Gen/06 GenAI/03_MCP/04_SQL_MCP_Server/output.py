@@ -1,0 +1,1 @@
+print("""SELECT c.name, SUM(o.quantity * p.price) AS total_purchase\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nJOIN products p ON o.product_id = p.product_id\nGROUP BY c.customer_id, c.name\nORDER BY total_purchase DESC\nLIMIT 1;""")

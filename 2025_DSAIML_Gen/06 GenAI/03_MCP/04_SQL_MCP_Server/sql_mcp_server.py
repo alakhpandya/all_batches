@@ -84,11 +84,13 @@ def describe_table(table_name: str) -> list[dict]:
             "datatype" : tup[2]
         })
 
-    print(columns)
+    # print(columns)
+    return columns
+
 # describe_table("orders")
 
 # ---------------------- Tool-3 ----------------------
-# @mcp.tool()
+@mcp.tool()
 def execute_query(sql: str) -> list[dict]:
     """Executes the slq queary on the database as givn in the argument"""
 
