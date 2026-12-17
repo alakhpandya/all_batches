@@ -174,6 +174,7 @@ Guidelines to set temperature
 • 0.7 to 1.0 (Moderate): Balances coherence and creativity (standard for general conversation and writing).
 • 1.0 to 2.0 (High): Increases randomness, diversity, and "poetic" or unexpected word choices (best for brainstorming or creative writing such as novel, blog, articles etc).
 """
+
 messages = [
     {
         "role" : "system", 
@@ -183,18 +184,40 @@ messages = [
     {
         "role" : "user",
 
-        "content" : "Write approx a 150 word article that starts with - On one evening when I was relaxing on the a river bank, all of a sudden I saw a ..."
+        "content" : "Write approx a 100 word article that starts with - On one evening when I was relaxing on the a river bank, all of a sudden I saw a ..."
     }
 ]
 
+"""
+response = agent.chat.completions.create(
+
+    # model= "openrouter/free",
+    model= "nvidia/nemotron-3.5-lightning:free",
+
+    messages= messages,
+
+    # temperature= 0.0       # minimum possible temperature value - we use this for coding/mathematical prompts
+    # temperature= 1.0        # default value for most LLMs
+    # temperature= 1.9      # Maximum possible value of temperature in OpenAI family
+    # temperature= 1.5        # Maximum possible value of temperature for Nemotron family
+
+    # we use high value of temperature when we want more creativity e.g, novel writting, poetry etc
+    temperature= 0.7,        # most common - for all the prompts in general, we use 0.5 to 1
+
+)
+"""
+
+# ---------------- Parameter: Max Tokens/ Max Completion Tokens ----------------
 response = agent.chat.completions.create(
 
     model= "openrouter/free",
 
     messages= messages,
 
-    temperature= 0.1
+    temperature= 1.0,
 
+    # max_tokens= 100
+    max_completion_tokens= 100
 )
 
 # print(f"Response :\n{response}")

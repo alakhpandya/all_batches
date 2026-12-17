@@ -1,15 +1,23 @@
-# prompt - 
+# prompt
 
-- Output-1
+```
+Write approx a 100 word article that starts with - On one evening when I was relaxing on the a river bank, all of a sudden I saw a ...
+```
 
-On one evening when I was relaxing on the a river bank, all of a sudden I saw a **trout wearing a monocle and arguing taxonomy with a dragonfly**. The fish hovered mid-current, fins crossed, insisting the insect was merely a "glorified helicopter with an identity crisis." The dragonfly, perched on a cattail, countered by correcting the trout’s Latin pronunciation of *Odonata*. I blinked, checking my tea for unlisted ingredients. The debate escalated until a kingfisher dive-bombed the proceedings—not for food, but to serve a subpoena for "noise pollution in a designated tranquility zone." The trout adjusted its monocle, muttered something about "kangaroo courts," and dissolved into a cloud of silver scales and legal briefs. The dragonfly signed the ticket with a hind leg, saluted me with a compound eye, and flew off backward. The river smoothed over instantly. I packed up my sandwich, realizing I’d just witnessed the only HOA meeting in history where the wildlife actually read the bylaws.
+### Temperature = 0.0
 
-- Output-2
+#### Output - 1:
 
-On one evening when I was relaxing on the a river bank, all of a sudden I saw a **manhole cover floating downstream, spinning like a lazy coin tossed by a giant.**
+On one evening when I was relaxing by a river bank, all of a sudden I saw a door standing in the current, its surface a mirror of the twilight sky. It didn't float; it hummed a note that made the reeds vibrate in reverse. I leaned in, and the water peeled back like skin, revealing a canopy of stars on wet grass. A fox of liquid light stepped out, walked across without breaking the surface, and said the river was just a memory of rain dreaming of flight. I didn't follow. I just watched the current learn to sing backward, and night kept its secret.
 
-It didn’t sink. It rode the current with the dignity of a barge, barnacled underside flashing in the twilight. I checked my drink; I checked the sky for helicopters. Nothing. Just the cover, executing a perfect pirouette around a submerged log.
+#### Output - 2:
 
-Then a second one surfaced. Then a third. They formed a convoy, clanking gently against each other—*dom, dom, dom*—a percussion section for the crickets. A heron landed on the lead cover, rode it fifty yards, then flew off looking bored.
+On one evening when I was relaxing on a river bank, all of a sudden I saw a door floating on the water’s surface, its wood polished by moonlight and its brass handle warm to the touch. It didn’t drift with the current; it hovered, suspended in a silence that tasted of rain and old stories. A plaque read: “For those who’ve forgotten how to begin.” I reached out, and the water rippled not with waves, but with colors I’d never named. The door opened inward, and I realized it was the entrance to the version of me that still believed in magic.
 
-By midnight, the river was a conveyor belt of cast iron, thousands of them, migrating toward the estuary like steel salmon. The next morning, the city awoke to silent storm drains, gaping mouths swallowing the rain whole. The infrastructure had finally quit its union, gone feral, and returned to the sea.
+### Temperature = 1.5
+
+#### Output - 1:
+On one evening when I was relaxing on a river bank, all of a sudden I saw a galaxy folding into a dewdrop. Its spiral arms were minnows, the core a lit match bobbing gently. I reached out, and the gravity of the drop pulled my finger not down, but sideways into a sky made of current. Above, constellations collapsed into ripples; below, constellations rose from the sand. For a breath, I wasn’t by a river—I was the universe adjusting its spectacles, and the water was just the first lens, and I laughed, realizing wonder had been floating inches from my palm all along.
+
+#### Output - 2:
+On one evening when I was relaxing on a river bank, all of a sudden I saw a brass door floating upstream, bucking the current with the stubborn grace of a memory refusing to fade. Its panels were icy smooth, etched with constellations that rerouted themselves every time I twitched. A brass key dangled from the hinge, dripping apertures of starlight onto the lapping water. I reached out, half-expecting rot, but the wood sighed—a resonant, harmonic hum that dissolved the distance between fish and thunder. As my fingertips brushed the grain, the door didn't swell open into darkness; it peeled backward into a sky born river, where gravity tasted differently. I stepped through, and the river whispered goodbye, letting current be nobody's jailer.

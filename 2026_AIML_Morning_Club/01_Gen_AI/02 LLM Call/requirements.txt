@@ -1,2 +1,5 @@
 pip install openai
 pip install python-dotenv
+
+I want to lose 3 kg weight in next 30 days, please give me a plan.
+In the last step, you gave me 6 items as action items. Which one of them should I start today?

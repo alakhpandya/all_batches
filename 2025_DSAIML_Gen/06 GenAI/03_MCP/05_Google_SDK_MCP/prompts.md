@@ -1,0 +1,1 @@
+`prompt: If I have $ 200, how many Indian rupees will it make?`
