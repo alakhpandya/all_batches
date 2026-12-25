@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+tasks.tmp
+tasks.backup.json

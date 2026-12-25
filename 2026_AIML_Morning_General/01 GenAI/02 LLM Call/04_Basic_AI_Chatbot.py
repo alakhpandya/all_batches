@@ -48,7 +48,12 @@ response = agent.chat.completions.create(
 # print(response)
 ai_reply = response.choices[0].message.content
 
-reasoning = response.choices[0].message.reasoning
+try:
+    reasoning = response.choices[0].message.reasoning
+except:
+    reasoning = None
 
 print("[AI Fitness Coach] :\n", ai_reply)
-# print("\n[Thoughts] :\n", reasoning)
+
+if reasoning:
+    print("\n[Thoughts] :\n", reasoning)

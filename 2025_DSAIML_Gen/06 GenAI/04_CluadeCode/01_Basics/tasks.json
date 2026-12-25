@@ -1,0 +1,44 @@
+[
+  {
+    "id": "c109ce8c9f124145a34c5a7f0e780ec1",
+    "title": "Pay the light bill",
+    "type": "UN",
+    "due": "2026-12-14",
+    "done": false
+  },
+  {
+    "id": "d17efd77a2ab416aa2e8ab7da74b722c",
+    "title": "Revise the syllabus of GenAI for the exam",
+    "type": "UI",
+    "due": "2026-12-25",
+    "done": false
+  },
+  {
+    "id": "f5e99b0d4d864b86af4a0e3dd09a0eec",
+    "title": "Complete chapter-1 of AIML (GATE syllabus)",
+    "type": "NI",
+    "due": "2026-12-23",
+    "done": false
+  },
+  {
+    "id": "edba017a9e3847e789329f49b65b80b3",
+    "title": "Arrange my cupboard",
+    "type": "NN",
+    "due": "2026-12-28",
+    "done": false
+  },
+  {
+    "id": "4fd999d03e1f4736a415b493fdf3a75c",
+    "title": "Dooms Day",
+    "type": "NN",
+    "due": "2026-12-22",
+    "done": false
+  },
+  {
+    "id": "3508b076f1444954b771c89580e0e9cc",
+    "title": "Zoom meeting for internship",
+    "type": "UI",
+    "due": null,
+    "done": false
+  }
+]
